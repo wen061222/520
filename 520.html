@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💘 520 表白网站 💘</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&display=swap');
+
+  :root {
+    --pink: #ff69b4;
+    --hot: #ff1493;
+    --yellow: #ffe600;
+    --red: #ff0033;
+    --cyan: #00ffff;
+    --bg: #1a001a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'ZCOOL KuaiLe', 'Ma Shan Zheng', cursive;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='28' font-size='28'%3E💘%3C/text%3E%3C/svg%3E"), auto;
+    min-height: 100vh;
+  }
+
+  /* ===== SCROLLING RAINBOW MARQUEE ===== */
+  .marquee-wrap {
+    background: linear-gradient(90deg, #ff0000, #ff7700, #ffff00, #00ff00, #0000ff, #8b00ff, #ff0000);
+    background-size: 200%;
+    animation: rainbowShift 2s linear infinite;
+    padding: 6px 0;
+    overflow: hidden;
+  }
+  @keyframes rainbowShift { to { background-position: 200% 0; } }
+  .marquee-text {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 12s linear infinite;
+    font-size: 18px;
+    color: #000;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 0 #fff;
+  }
+  @keyframes marquee { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+
+  /* ===== CURSOR SPARKLES ===== */
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 20px;
+    animation: sparkle-fall 1s ease-out forwards;
+    z-index: 9999;
+  }
+  @keyframes sparkle-fall {
+    0% { opacity: 1; transform: translate(0,0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx), 40px) scale(0); }
+  }
+
+  /* ===== FLOATING HEARTS BG ===== */
+  .hearts-bg {
+    position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+  }
+  .hrt {
+    position: absolute;
+    bottom: -60px;
+    font-size: 24px;
+    animation: floatUp linear infinite;
+    opacity: 0.5;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.5; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px 20px 20px;
+  }
+
+  .title-520 {
+    font-size: clamp(80px, 18vw, 160px);
+    line-height: 1;
+    background: linear-gradient(135deg, #ff69b4, #ffe600, #ff1493, #00ffff, #ff69b4);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: textShine 3s linear infinite, wobble 0.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #ff69b4) drop-shadow(0 0 40px #ff1493);
+    font-family: 'Ma Shan Zheng', cursive;
+  }
+  @keyframes textShine { to { background-position: 300% 0; } }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-2deg) scale(1.0); }
+    50% { transform: rotate(2deg) scale(1.05); }
+  }
+
+  .subtitle {
+    color: var(--yellow);
+    font-size: clamp(16px, 4vw, 28px);
+    margin-top: 10px;
+    animation: blink 0.8s step-end infinite;
+    letter-spacing: 4px;
+    text-shadow: 0 0 10px var(--yellow);
+  }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+  /* ===== MAIN CARD ===== */
+  .card {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    margin: 20px auto;
+    background: linear-gradient(135deg, rgba(255,20,147,0.15), rgba(255,105,180,0.08));
+    border: 3px solid;
+    border-image: linear-gradient(45deg, #ff69b4, #ffe600, #00ffff, #ff69b4) 1;
+    border-radius: 0;
+    padding: 30px 28px;
+    box-shadow: 0 0 30px #ff69b440, 0 0 60px #ff143920, inset 0 0 30px rgba(255,105,180,0.05);
+  }
+
+  /* ===== PIXEL HEART ===== */
+  .pixel-heart-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 0 0 18px;
+  }
+  .pixel-heart {
+    display: grid;
+    grid-template-columns: repeat(7, 14px);
+    grid-template-rows: repeat(6, 14px);
+    gap: 2px;
+    animation: heartbeat 0.9s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+  .pixel-heart .p { width:14px; height:14px; border-radius:2px; }
+  .pixel-heart .on { background: #ff1493; box-shadow: 0 0 6px #ff1493; }
+  .pixel-heart .off { background: transparent; }
+
+  /* ===== SECTION TITLES ===== */
+  .sec-title {
+    font-size: 22px;
+    color: var(--pink);
+    text-align: center;
+    margin: 22px 0 12px;
+    text-shadow: 0 0 10px var(--pink);
+    letter-spacing: 3px;
+  }
+  .sec-title::before, .sec-title::after {
+    content: ' ★ ';
+    color: var(--yellow);
+  }
+
+  /* ===== CONFESSION TEXT ===== */
+  .confession {
+    color: #ffccee;
+    font-size: clamp(15px, 3.5vw, 20px);
+    line-height: 2;
+    text-align: center;
+    text-shadow: 0 0 8px rgba(255,105,180,0.5);
+  }
+  .confession .highlight {
+    color: var(--yellow);
+    font-size: 1.2em;
+    text-shadow: 0 0 15px var(--yellow);
+  }
+
+  /* ===== MEME CARDS ===== */
+  .meme-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .meme-box {
+    background: rgba(255,20,147,0.1);
+    border: 2px solid var(--hot);
+    border-radius: 8px;
+    padding: 14px 10px;
+    text-align: center;
+    font-size: clamp(12px, 3vw, 15px);
+    color: #ffbbdd;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+    cursor: pointer;
+  }
+  .meme-box:hover {
+    transform: scale(1.05) rotate(-1deg);
+    border-color: var(--yellow);
+    color: var(--yellow);
+    box-shadow: 0 0 20px var(--yellow);
+  }
+  .meme-box .emoji { font-size: 28px; display: block; margin-bottom: 6px; }
+  .meme-box::after {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+    animation: glimmer 3s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes glimmer { to { transform: rotate(360deg); } }
+
+  /* ===== YES/NO BUTTON GAME ===== */
+  .btn-section { text-align: center; margin-top: 24px; }
+  .question {
+    color: var(--cyan);
+    font-size: clamp(18px, 4.5vw, 26px);
+    margin-bottom: 18px;
+    text-shadow: 0 0 15px var(--cyan);
+    animation: glow-cyan 1.5s ease-in-out infinite alternate;
+  }
+  @keyframes glow-cyan {
+    from { text-shadow: 0 0 10px var(--cyan); }
+    to { text-shadow: 0 0 30px var(--cyan), 0 0 60px var(--cyan); }
+  }
+  .btn-row { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .btn-yes {
+    background: linear-gradient(135deg, #ff1493, #ff69b4);
+    color: #fff;
+    border: none;
+    padding: 16px 40px;
+    font-size: clamp(18px, 4vw, 24px);
+    font-family: inherit;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff1493, 0 0 40px #ff143960;
+    animation: pulse-yes 1s ease-in-out infinite;
+    font-weight: 900;
+  }
+  @keyframes pulse-yes {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 20px #ff1493; }
+    50% { transform: scale(1.08); box-shadow: 0 0 40px #ff1493, 0 0 80px #ff143980; }
+  }
+  .btn-no {
+    background: #222;
+    color: #666;
+    border: 2px solid #444;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-family: inherit;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+  }
+  .btn-no:hover { font-size: 10px; padding: 8px 16px; color: #444; }
+
+  /* ===== PROGRESS BAR ===== */
+  .love-meter {
+    margin: 24px 0 0;
+  }
+  .meter-label {
+    color: var(--pink);
+    font-size: 16px;
+    margin-bottom: 8px;
+    text-align: center;
+    letter-spacing: 2px;
+  }
+  .meter-bar {
+    height: 24px;
+    background: #1a001a;
+    border: 2px solid var(--pink);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+  .meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff1493, #ff69b4, #ffe600);
+    border-radius: 12px;
+    animation: fillMeter 3s 0.5s ease-out forwards;
+    box-shadow: 0 0 10px #ff1493;
+  }
+  @keyframes fillMeter { to { width: 99.9%; } }
+  .meter-percent {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 900;
+    animation: countUp 3s 0.5s ease-out forwards;
+  }
+
+  /* ===== FIREWORKS CANVAS ===== */
+  canvas#fw {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 16px;
+    color: #ff69b460;
+    font-size: 13px;
+    letter-spacing: 3px;
+  }
+
+  /* ===== MODAL ===== */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+  }
+  .modal.show { display: flex; }
+  .modal-box {
+    background: #1a001a;
+    border: 3px solid var(--pink);
+    border-radius: 20px;
+    padding: 40px 50px;
+    text-align: center;
+    box-shadow: 0 0 60px var(--hot);
+    animation: popIn 0.4s cubic-bezier(.34,1.56,.64,1);
+    max-width: 90vw;
+  }
+  @keyframes popIn {
+    from { transform: scale(0) rotate(-10deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  .modal-box .big-emoji { font-size: 80px; animation: spin 2s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .modal-box h2 { color: var(--pink); font-size: 32px; margin: 16px 0 10px; text-shadow: 0 0 20px var(--pink); }
+  .modal-box p { color: var(--yellow); font-size: 18px; line-height: 1.8; }
+  .modal-close {
+    margin-top: 20px;
+    background: var(--hot);
+    color: #fff;
+    border: none;
+    padding: 12px 36px;
+    font-size: 18px;
+    font-family: inherit;
+    border-radius: 50px;
+    cursor: pointer;
+  }
+
+  /* ===== CUPID ARROW ===== */
+  .cupid { position: fixed; top: -60px; font-size: 40px; pointer-events: none; z-index: 100; animation: cupidFly 6s linear infinite; }
+  @keyframes cupidFly {
+    0% { left: -60px; top: 20vh; transform: rotate(20deg); }
+    50% { top: 60vh; transform: rotate(-10deg); }
+    100% { left: 110vw; top: 30vh; transform: rotate(20deg); }
+  }
+
+  /* ===== GLITCH TEXT ===== */
+  .glitch {
+    position: relative;
+    color: var(--pink);
+    font-size: clamp(13px, 3vw, 17px);
+    text-align: center;
+    margin-top: 10px;
+  }
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0; right: 0;
+    top: 0;
+  }
+  .glitch::before {
+    color: var(--cyan);
+    animation: glitch1 2.5s infinite;
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  }
+  .glitch::after {
+    color: var(--red);
+    animation: glitch2 2.5s infinite;
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+  }
+  @keyframes glitch1 {
+    0%, 90%, 100% { transform: translate(0); }
+    91% { transform: translate(-3px, 1px); }
+    93% { transform: translate(3px, -1px); }
+    95% { transform: translate(-3px, 0); }
+  }
+  @keyframes glitch2 {
+    0%, 85%, 100% { transform: translate(0); }
+    86% { transform: translate(3px, 2px); }
+    88% { transform: translate(-3px, -2px); }
+    90% { transform: translate(2px, 1px); }
+  }
+
+  /* ===== QR-STYLE BORDER DECO ===== */
+  .corner { position: absolute; width: 20px; height: 20px; border-color: var(--yellow); border-style: solid; }
+  .corner-tl { top: 6px; left: 6px; border-width: 3px 0 0 3px; }
+  .corner-tr { top: 6px; right: 6px; border-width: 3px 3px 0 0; }
+  .corner-bl { bottom: 6px; left: 6px; border-width: 0 0 3px 3px; }
+  .corner-br { bottom: 6px; right: 6px; border-width: 0 3px 3px 0; }
+
+  /* responsive */
+  @media (max-width: 480px) {
+    .meme-grid { grid-template-columns: 1fr; }
+    .card { padding: 20px 14px; margin: 10px 10px; }
+    .btn-row { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FIREWORKS CANVAS -->
+<canvas id="fw"></canvas>
+
+<!-- FLOATING HEARTS -->
+<div class="hearts-bg" id="heartsContainer"></div>
+
+<!-- CUPID -->
+<div class="cupid">🏹</div>
+
+<!-- TOP MARQUEE -->
+<div class="marquee-wrap">
+  <span class="marquee-text">
+    💘 我喜欢你 💘 520快乐 💘 做我的对象好不好 💘 你就是我的WiFi密码 💘 爱你爱你爱你 💘 520 I Love You 💘 你是我的充电宝 💘 比心比心比心 💘
+  </span>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="title-520">520</div>
+  <div class="subtitle">★ 我爱你 · I LOVE U · ♡ ★</div>
+</div>
+
+<!-- MAIN CARD -->
+<div class="card">
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <!-- PIXEL HEART -->
+  <div class="pixel-heart-wrap">
+    <div class="pixel-heart" id="pixelHeart"></div>
+  </div>
+
+  <!-- 表白词 -->
+  <div class="sec-title">写给你的情话</div>
+  <div class="confession" id="confessionText">
+    <!-- filled by JS -->
+  </div>
+
+  <div class="glitch" data-text="（以上内容由本人亲自用脑子想的，绝对原创）">（以上内容由本人亲自用脑子想的，绝对原创）</div>
+
+  <!-- MEMES -->
+  <div class="sec-title">精选烂梗合集</div>
+  <div class="meme-grid" id="memeGrid"></div>
+
+  <!-- 爱情进度条 -->
+  <div class="love-meter">
+    <div class="meter-label">🔬 科学测定：我对你的爱 🔬</div>
+    <div class="meter-bar">
+      <div class="meter-fill"></div>
+      <span class="meter-percent" id="pct">0%</span>
+    </div>
+  </div>
+
+  <!-- YES/NO -->
+  <div class="btn-section">
+    <div class="sec-title">关键时刻</div>
+    <div class="question">你愿意做我的对象吗？</div>
+    <div class="btn-row">
+      <button class="btn-yes" onclick="sayYes()">🌹 愿意！愿意！超级愿意！</button>
+      <button class="btn-no" id="noBtn" onmouseover="runAway(this)" onclick="runAway(this)">不愿意</button>
+    </div>
+    <div style="margin-top:12px; color:#444; font-size:12px;">（"不愿意"按钮有BUG，点不了，已知问题，不修）</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  ♡ 本网站已通过 ISO-520 爱情质量认证 · 备案号：爱你-2025-0520 ♡<br>
+  <span style="font-size:11px; color:#333;">如有问题请联系开发者（就是我本人）</span>
+</div>
+
+<!-- YES MODAL -->
+<div class="modal" id="yesModal">
+  <div class="modal-box">
+    <div class="big-emoji">🎉</div>
+    <h2>太好了！！！</h2>
+    <p>
+      系统检测到你的心动值爆表！<br>
+      恭喜你解锁成就：<span style="color:var(--yellow)">【我的对象】</span><br>
+      <br>
+      从今天起，你就是我的<br>
+      <span style="color:var(--pink); font-size:22px;">✨ 专属充电宝 ✨</span><br>
+      <br>
+      <span style="font-size:14px; color:#888;">（含税价格：一个520，买一送一）</span>
+    </p>
+    <button class="modal-close" onclick="document.getElementById('yesModal').classList.remove('show')">
+      我知道了，我现在很幸福 💖
+    </button>
+  </div>
+</div>
+
+<script>
+// ===== PIXEL HEART DATA =====
+const H = 1, _ = 0;
+const heartMap = [
+  [_,H,H,_,H,H,_],
+  [H,H,H,H,H,H,H],
+  [H,H,H,H,H,H,H],
+  [_,H,H,H,H,H,_],
+  [_,_,H,H,H,_,_],
+  [_,_,_,H,_,_,_],
+];
+const ph = document.getElementById('pixelHeart');
+heartMap.forEach(row => {
+  row.forEach(cell => {
+    const d = document.createElement('div');
+    d.className = 'p ' + (cell ? 'on' : 'off');
+    ph.appendChild(d);
+  });
+});
+
+// ===== CONFESSION =====
+const lines = [
+  '喜欢你，就像<span class="highlight">手机没电</span>找充电宝一样迫切',
+  '你是我<span class="highlight">WiFi的密码</span>——知道了就再也不想忘',
+  '如果你是bug，<span class="highlight">我愿意一辈子不debug</span>',
+  '我对你的爱，<span class="highlight">比"学习通"的通知还准时</span>',
+  '你让我感觉，<span class="highlight">生活不是纯纯答辩</span>',
+  '你在，就算<span class="highlight">食堂打饭排长队</span>也觉得甜',
+];
+document.getElementById('confessionText').innerHTML = lines.map(l=>`<p>${l}</p>`).join('');
+
+// ===== MEMES =====
+const memes = [
+  { emoji:'💻', text:'如果喜欢你是bug\n我选择不提issue' },
+  { emoji:'🍜', text:'你是我每天下课\n第一个想找的人' },
+  { emoji:'📱', text:'你就是我的\n永久免打扰白名单' },
+  { emoji:'🔋', text:'爱你让我满血复活\n比红牛还管用' },
+  { emoji:'☁️', text:'你在我心里\n比云端备份还安全' },
+  { emoji:'🎮', text:'遇见你以后\n我连游戏都上头不了' },
+];
+const mg = document.getElementById('memeGrid');
+memes.forEach(m => {
+  const d = document.createElement('div');
+  d.className = 'meme-box';
+  d.innerHTML = `<span class="emoji">${m.emoji}</span>${m.text.replace('\n','<br>')}`;
+  mg.appendChild(d);
+});
+
+// ===== LOVE METER COUNTER =====
+let pct = 0;
+const pctEl = document.getElementById('pct');
+const timer = setInterval(() => {
+  pct = Math.min(pct + 2, 99);
+  pctEl.textContent = pct + '%';
+  if (pct >= 99) {
+    pctEl.textContent = '∞%';
+    clearInterval(timer);
+  }
+}, 60);
+
+// ===== NO BUTTON RUNS AWAY =====
+let noSize = 14;
+function runAway(btn) {
+  const x = Math.random() * (window.innerWidth - 140);
+  const y = Math.random() * (window.innerHeight - 60);
+  btn.style.position = 'fixed';
+  btn.style.left = x + 'px';
+  btn.style.top = y + 'px';
+  btn.style.zIndex = 999;
+  noSize = Math.max(8, noSize - 1.5);
+  btn.style.fontSize = noSize + 'px';
+}
+
+// ===== SAY YES =====
+function sayYes() {
+  document.getElementById('yesModal').classList.add('show');
+  launchConfetti();
+}
+
+// ===== CONFETTI =====
+function launchConfetti() {
+  const canvas = document.getElementById('fw');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const particles = [];
+  const colors = ['#ff69b4','#ff1493','#ffe600','#00ffff','#ff0033','#ffffff'];
+  for (let i = 0; i < 180; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      w: Math.random() * 10 + 4,
+      h: Math.random() * 6 + 3,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      r: Math.random() * Math.PI * 2,
+      vx: (Math.random()-0.5)*4,
+      vy: Math.random()*3+2,
+      vr: (Math.random()-0.5)*0.15,
+    });
+  }
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.r);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+      p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      if (p.y > canvas.height) { p.y = -20; p.x = Math.random()*canvas.width; }
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// ===== FLOATING HEARTS =====
+const hc = document.getElementById('heartsContainer');
+const heartEmojis = ['💖','💕','💗','💓','💞','🌹','✨','💘','💝'];
+for (let i = 0; i < 22; i++) {
+  const h = document.createElement('div');
+  h.className = 'hrt';
+  h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+  h.style.left = Math.random()*100 + '%';
+  h.style.fontSize = (14 + Math.random()*22) + 'px';
+  h.style.animationDuration = (6 + Math.random()*10) + 's';
+  h.style.animationDelay = (-Math.random()*10) + 's';
+  hc.appendChild(h);
+}
+
+// ===== CURSOR SPARKLES =====
+const sparkleEmojis = ['✨','💖','🌟','💕','⭐','💫'];
+document.addEventListener('mousemove', e => {
+  if (Math.random() > 0.7) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.textContent = sparkleEmojis[Math.floor(Math.random()*sparkleEmojis.length)];
+    s.style.left = e.clientX + 'px';
+    s.style.top = e.clientY + 'px';
+    s.style.setProperty('--dx', (Math.random()-0.5)*60+'px');
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1000);
+  }
+});
+
+// ===== BACKGROUND FIREWORKS (IDLE) =====
+(function idleFireworks() {
+  const canvas = document.getElementById('fw');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => { canvas.width=window.innerWidth; canvas.height=window.innerHeight; });
+
+  const rockets = [];
+  const colors = ['#ff69b4','#ff1493','#ffe600','#00ffff','#ff4500','#ffffff','#aaffaa'];
+
+  function spawnRocket() {
+    const x = 100 + Math.random()*(canvas.width-200);
+    const particles = [];
+    for (let i = 0; i < 55; i++) {
+      const a = Math.random()*Math.PI*2;
+      const spd = Math.random()*3+1;
+      particles.push({ x, y: canvas.height*0.55, vx: Math.cos(a)*spd, vy: Math.sin(a)*spd - 1, life: 1 });
+    }
+    rockets.push({ x, y: canvas.height*0.55, color: colors[Math.floor(Math.random()*colors.length)], particles });
+  }
+
+  setInterval(spawnRocket, 2200);
+
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    rockets.forEach(r => {
+      r.particles.forEach(p => {
+        ctx.globalAlpha = p.life * 0.7;
+        ctx.fillStyle = r.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2+p.life*2, 0, Math.PI*2);
+        ctx.fill();
+        p.x += p.vx; p.y += p.vy; p.vy += 0.06;
+        p.life -= 0.018;
+        p.vx *= 0.98;
+      });
+      r.particles = r.particles.filter(p => p.life > 0);
+    });
+    ctx.globalAlpha = 1;
+    for (let i = rockets.length-1; i >= 0; i--) {
+      if (rockets[i].particles.length === 0) rockets.splice(i, 1);
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
